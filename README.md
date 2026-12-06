@@ -1,4 +1,4 @@
-# Pip (working title)
+# Pip
 
 A to-do list where finishing tasks keeps a virtual animal alive and thriving.
 
