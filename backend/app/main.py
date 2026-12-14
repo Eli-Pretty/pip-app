@@ -12,7 +12,7 @@ app = FastAPI(title="Pip API")
 # Allow the frontend (a different origin) to call this API from the browser.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=list(get_settings().allowed_origins),
+    allow_origins=get_settings().allowed_origins,
     allow_methods=["*"],
     allow_headers=["Authorization", "Content-Type"],
 )

@@ -67,7 +67,7 @@ def _build_verifier() -> TokenVerifier:
     return TokenVerifier(
         jwks_url=settings.clerk_jwks_url,
         issuer=settings.clerk_issuer,
-        authorized_parties=settings.clerk_authorized_parties,
+        authorized_parties=tuple(settings.clerk_authorized_parties),
     )
 
 

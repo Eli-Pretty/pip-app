@@ -1,16 +1,15 @@
 """Database engine and session setup."""
 
-import os
 from collections.abc import Iterator
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
-# Read from the environment so secrets never live in code.
-# The default matches docker-compose.yml for local development.
-DATABASE_URL = os.environ.get(
-    "DATABASE_URL", "postgresql+psycopg://pip:pip@localhost:5432/pip"
-)
+from app.config import get_settings
+
+# Settings read the environment (and .env in development), so secrets never
+# live in code.
+DATABASE_URL = get_settings().database_url
 
 engine = create_engine(DATABASE_URL)
 SessionLocal = sessionmaker(engine, expire_on_commit=False)
