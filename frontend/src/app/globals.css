@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+}
+
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* A gentle bounce for a happy pet. Skipped for people who ask for less motion. */
+@keyframes pip-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pip-bounce {
+    animation: pip-bounce 1.6s ease-in-out infinite;
+  }
+}
