@@ -42,6 +42,17 @@ class Settings(BaseSettings):
     # Browser origins allowed to call this API (CORS). Comma-separated.
     allowed_origins: Annotated[list[str], NoDecode] = ["http://localhost:3000"]
 
+    @field_validator("database_url", mode="after")
+    @classmethod
+    def _use_psycopg_driver(cls, value: str) -> str:
+        # Managed hosts (Render, Heroku, ...) inject a "postgres://" or
+        # "postgresql://" URL, which SQLAlchemy maps to the psycopg2 driver.
+        # This project uses psycopg 3, so pin that driver explicitly.
+        for prefix in ("postgres://", "postgresql://"):
+            if value.startswith(prefix):
+                return "postgresql+psycopg://" + value[len(prefix) :]
+        return value
+
     @field_validator("clerk_jwks_url", "clerk_issuer", mode="before")
     @classmethod
     def _blank_is_unset(cls, value: object) -> object:

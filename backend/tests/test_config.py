@@ -68,3 +68,16 @@ def test_env_file_is_read_and_environment_wins(tmp_path, monkeypatch):
 def test_wrong_type_fails_loudly_at_startup():
     with pytest.raises(ValidationError):
         make(database_url=123)
+
+
+def test_managed_host_urls_get_the_psycopg_driver():
+    # Render/Heroku-style URLs must be pinned to psycopg 3.
+    for given in ("postgres://u:p@host:5432/db", "postgresql://u:p@host:5432/db"):
+        assert make(database_url=given).database_url == (
+            "postgresql+psycopg://u:p@host:5432/db"
+        )
+
+
+def test_explicit_driver_is_left_alone():
+    url = "postgresql+psycopg://u:p@host:5432/db"
+    assert make(database_url=url).database_url == url
