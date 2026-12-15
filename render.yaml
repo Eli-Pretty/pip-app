@@ -1,0 +1,41 @@
+# Infrastructure as code for the Pip backend on Render.
+# In the Render dashboard: Blueprints -> New Blueprint Instance -> pick this
+# repo, and Render creates the web service and the database from this file.
+# The frontend is deployed separately on Vercel.
+
+databases:
+  - name: pip-db
+    plan: free
+    databaseName: pip
+    user: pip
+    region: oregon
+
+services:
+  - type: web
+    name: pip-api
+    runtime: docker
+    plan: free
+    region: oregon
+    # The repo root holds backend/ and frontend/; build only the backend.
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    # Render pings this to know the service is healthy.
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # Wired automatically from the database above (an internal URL that
+      # app/config.py rewrites to the psycopg driver).
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pip-db
+          property: connectionString
+      # Set these in the dashboard after the service is created. The last two
+      # need your Vercel URL, which you'll have once the frontend is deployed.
+      - key: CLERK_JWKS_URL
+        sync: false
+      - key: CLERK_ISSUER
+        sync: false
+      - key: CLERK_AUTHORIZED_PARTIES
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false

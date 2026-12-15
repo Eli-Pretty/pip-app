@@ -1,0 +1,12 @@
+# Keep the build context small and never ship local-only or secret files.
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+.env.*
+!.env.example
+.git/
+.gitignore
+tests/
